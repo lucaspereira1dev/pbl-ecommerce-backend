@@ -1,0 +1,15 @@
+services:
+  localstack:
+    image: localstack/localstack:latest
+    container_name: localstack_ecommerce
+    ports:
+      - "127.0.0.1:4566:4566"            # Porta principal do LocalStack
+      - "127.0.0.1:4510-4559:4510-4559"  # Portas para serviços específicos
+    environment:
+      - SERVICES=lambda,apigateway,sns,dynamodb,ses,iam # Serviços a serem ativados
+      - DEBUG=1
+      - DEFAULT_REGION=us-east-1
+    volumes:
+      - ./init-aws.sh:/etc/localstack/init/ready.d/init-aws.sh
+      - ./lambdas:/var/task/lambdas
+      - "/var/run/docker.sock:/var/run/docker.sock"
